@@ -60,11 +60,12 @@ def client_key(scope: Scope, trusted_proxy_hops: int) -> str:
 
     Behind proxies, each one appends the address it saw to X-Forwarded-For, so the
     entry trusted_proxy_hops from the right was written by the outermost trusted proxy.
-    Entries further left come from the client and could be anything.
+    Entries further left come from the client and could be anything. A proxy may add
+    its entry as a header line of its own, so all lines are read, in order (RFC 9110 5.3).
     """
     address = scope["client"][0] if scope.get("client") else ""
     if trusted_proxy_hops:
-        header = Headers(scope=scope).get("x-forwarded-for", "")
+        header = ",".join(Headers(scope=scope).getlist("x-forwarded-for"))
         forwarded = [part.strip() for part in header.split(",") if part.strip()]
         if len(forwarded) >= trusted_proxy_hops:
             address = forwarded[-trusted_proxy_hops]

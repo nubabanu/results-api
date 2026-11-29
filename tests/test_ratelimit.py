@@ -6,8 +6,8 @@ from results_api import ratelimit
 from results_api.ratelimit import BURST, TokenBucket, client_key
 
 
-def scope(peer: str | None, forwarded: str | None = None) -> dict[str, object]:
-    headers = [(b"x-forwarded-for", forwarded.encode())] if forwarded else []
+def scope(peer: str | None, *forwarded: str) -> dict[str, object]:
+    headers = [(b"x-forwarded-for", line.encode()) for line in forwarded]
     return {"type": "http", "client": (peer, 40000) if peer else None, "headers": headers}
 
 
@@ -47,6 +47,11 @@ def test_client_key_takes_the_entry_written_by_the_trusted_proxy() -> None:
     spoofed = scope("10.0.0.2", "1.2.3.4, 198.51.100.7")
     assert client_key(spoofed, trusted_proxy_hops=1) == "198.51.100.7"
     assert client_key(spoofed, trusted_proxy_hops=2) == "1.2.3.4"
+
+
+def test_client_key_reads_a_proxy_entry_sent_as_its_own_header_line() -> None:
+    spoofed = scope("10.0.0.2", "1.2.3.4", "198.51.100.7")
+    assert client_key(spoofed, trusted_proxy_hops=1) == "198.51.100.7"
 
 
 def test_client_key_falls_back_to_the_peer_when_the_header_is_short() -> None:
