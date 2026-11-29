@@ -1,0 +1,33 @@
+image:
+  repository: results-api
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+# Proxies in front of the pods that append to X-Forwarded-For (an ingress controller is one).
+# 0 means the rate limiter keys on the address that connects to the pod.
+trustedProxyHops: 0
+
+service:
+  port: 80
+
+# The process holds the data in memory and uses about 70 MB; the limit leaves room for spikes.
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+# Off by default: the rate limit is kept per pod, so N replicas allow N times the documented rate.
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+
+# Allows traffic in on the API port only, and nothing out: the API calls no other service.
+networkPolicy:
+  enabled: true
