@@ -44,7 +44,8 @@ def main() -> None:
         "license": LICENSE,
         "sha256": digests,
     }
-    (TARGET / "snapshot.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps(manifest, indent=2) + "\n"
+    (TARGET / "snapshot.json").write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {len(digests)} files of {DATASET}@{REVISION[:7]} to {TARGET}")
 
 
