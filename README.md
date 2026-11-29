@@ -154,7 +154,15 @@ $ git remote add space https://huggingface.co/spaces/ZuhalSicim/results-api
 $ git push space main
 ```
 
-The Space builds the `Dockerfile`; no secrets or variables are needed. The image sets `RESULTS_API_TRUSTED_PROXY_HOPS=1`, which assumes the Space's proxy appends the client address to `X-Forwarded-For`. If it turns out to add more than one entry, the limiter keys on a proxy address instead (one shared bucket, never a spoofable one), and the value can be changed as a Space variable.
+The Space builds the `Dockerfile`; no secrets or variables are needed. The image sets `RESULTS_API_TRUSTED_PROXY_HOPS=1`, which assumes the Space's proxy appends the client address to `X-Forwarded-For`. Hugging Face does not document its proxy chain, so after the first deploy I check it from outside:
+
+```console
+$ API=https://zuhalsicim-results-api.hf.space/v1/projects
+$ for i in $(seq 100); do curl -s -o /dev/null -w '%{http_code}\n' $API; done | sort | uniq -c   # some 429
+$ curl -s -o /dev/null -w '%{http_code}\n' -H 'X-Forwarded-For: 203.0.113.1' $API              # still 429
+```
+
+The second command must stay at 429: a header the client writes cannot choose a fresh bucket. Opening the URL from another network, a phone for example, must give 200 at the same time: clients do not share one bucket. If the phone gets 429, the proxy adds more than one entry and `RESULTS_API_TRUSTED_PROXY_HOPS` goes up by one as a Space variable; if the second command gets 200, the proxy does not append, and the variable goes to 0: one bucket for everyone behind the proxy, but none a client can pick.
 
 **Kubernetes.** The Helm chart in [`deploy/helm/results-api`](deploy/helm/results-api) runs the image as a non-root user with a read-only root filesystem and no capabilities, probes `/healthz`, sets resource requests and limits, and adds a NetworkPolicy that allows traffic in on the API port and nothing out. An HPA is available and off by default, because the rate limit is per pod.
 
