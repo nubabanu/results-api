@@ -14,6 +14,8 @@ One entry per real choice: what I chose, why, and what I rejected.
 
 **Dependencies.** fastapi (above), uvicorn (the server), prometheus-client (the metrics format Prometheus reads), opentelemetry-sdk and opentelemetry-instrumentation-fastapi (tracing, below). For development: pytest, pytest-cov, httpx2 (Starlette's test client requires it), ruff, mypy, vulture, pip-audit. Logging, CSV, hashing, the sign test and the HTTP client in the scripts use the standard library.
 
+**Three environment settings, validated by a Pydantic model.** `RESULTS_API_*` variables are read once from `os.environ`; an invalid value, such as `RESULTS_API_TRACING=otlp`, stops the start. Rejected: pydantic-settings, a dependency for three variables.
+
 ## Data
 
 **Project numbers are built from the result files, not typed in.** `scripts/build_data.py` reads each input with `git show <commit>:<path>` at a pinned commit, computes the figure, and stops unless it equals the published value. Headlines take numbers only from `{figure}` placeholders, and a digit typed into the text stops the build. Rejected: a hand-written JSON file, where a number can drift from its source without anyone noticing.
@@ -50,7 +52,7 @@ One entry per real choice: what I chose, why, and what I rejected.
 
 **Rate limit: token bucket, 60 at once, one per second, in memory.** A reader of the site needs a few requests per page and never notices the limit, while a script is held to 60 a minute. The bucket allows short bursts and is fair over time. Rejected: a fixed window, which allows double the rate at window edges, and Redis, which would add a service to keep state that one process can hold.
 
-**Per-client keys from a fixed number of proxy hops.** Each proxy appends the address it saw to `X-Forwarded-For`, so the entry `n` from the right is written by my outermost trusted proxy; entries further left come from the client. The image sets one hop for the Hugging Face proxy. IPv6 clients count per /64, because one host usually holds a whole /64. Rejected: uvicorn's `--proxy-headers --forwarded-allow-ips='*'`, which takes the left-most entry, so any client could pick its own key and bypass the limit.
+**Per-client keys from a fixed number of proxy hops.** Each proxy appends the address it saw to `X-Forwarded-For`, so the entry `n` from the right is written by my outermost trusted proxy; entries further left come from the client. All `X-Forwarded-For` lines are read, because a proxy may add its entry as a line of its own. The image sets one hop for the Hugging Face proxy, which the README shows how to check. IPv6 clients count per /64, because one host usually holds a whole /64. Rejected: uvicorn's `--proxy-headers --forwarded-allow-ips='*'`, which takes the left-most entry, so any client could pick its own key and bypass the limit.
 
 **At most 10,000 tracked clients, longest idle dropped first.** About 4 MB in the worst case, measured. Rejected: an unbounded dictionary, which a client with many addresses could grow without limit.
 
