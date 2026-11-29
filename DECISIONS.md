@@ -92,4 +92,4 @@ One entry per real choice: what I chose, why, and what I rejected.
 
 **Static checks.** ruff with pyflakes, pycodestyle, isort, pyupgrade, bugbear, simplify, comprehensions, return, unused arguments, commented-out code, print, pylint, ruff's own rules, complexity at most 10, pathlib and timezone-aware datetimes; `ruff format`; `mypy --strict`; vulture at 80 % confidence for dead code; pip-audit on the exported lock with hashes.
 
-**Pinned automation.** GitHub Actions are pinned to commit SHAs with the version in a comment, and Dependabot proposes weekly updates for the Python lock, the base images, the compose file and the actions.
+**Pinned automation.** GitHub Actions are pinned to commit SHAs with the version in a comment, and Dependabot proposes weekly updates for the Python lock, the base images, the compose file and the actions. New Python minor versions for the base image are ignored: the image must run the Python that the lock, the type checker and CI test, so that change is made by hand, everywhere at once.

@@ -11,6 +11,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # The image runs the Python that uv.lock, mypy, ruff and CI use (3.12). Moving to a new
+      # minor version means changing all of them together, so only patches and digests come here.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker-compose
     directory: /
     schedule:
