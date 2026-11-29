@@ -38,6 +38,8 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
+          # The process starts in about 2 s. Readiness is checked every 5 s so a new pod gets
+          # traffic soon; liveness waits 10 s and then restarts a pod after three misses (a minute).
           readinessProbe:
             httpGet:
               path: /healthz

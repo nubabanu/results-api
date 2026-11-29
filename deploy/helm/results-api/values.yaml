@@ -22,6 +22,7 @@ resources:
     memory: 256Mi
 
 # Off by default: the rate limit is kept per pod, so N replicas allow N times the documented rate.
+# When on, 70 % average CPU leaves headroom while a new pod starts; 3 pods are 3 times the rate.
 autoscaling:
   enabled: false
   minReplicas: 1

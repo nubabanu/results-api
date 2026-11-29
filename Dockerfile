@@ -29,6 +29,8 @@ ENV PATH="/app/.venv/bin:$PATH" \
     RESULTS_API_TRUSTED_PROXY_HOPS=1
 USER 1000
 EXPOSE 7860
+# Docker's default interval and retries. /healthz answers in milliseconds, so 3 s is a hung
+# process; the start takes about 2 s, so a failure in the first 10 s does not count.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/healthz', timeout=2)"]
 CMD ["python", "-m", "results_api"]
