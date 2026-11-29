@@ -1,0 +1,855 @@
+{
+  "projects": [
+    {
+      "slug": "sql-under-compression",
+      "title": "SQL under compression",
+      "headline": "At 4-bit (q4_k_m), Qwen2.5-Coder-1.5B answers 614 of 1,034 Spider dev questions correctly, against 647 at f16: 3.2 accuracy points lower.",
+      "value": 3.2,
+      "unit": "accuracy points lost",
+      "repo_url": "https://github.com/zuhalsicim/sql-under-compression",
+      "proof_url": "https://github.com/zuhalsicim/sql-under-compression/tree/de7854c6c10dfb33b3329477a094388d0ccf203d/results-full-dev",
+      "commit": "de7854c6c10dfb33b3329477a094388d0ccf203d",
+      "figures": [
+        {
+          "name": "loss",
+          "value": 3.2,
+          "decimals": 1,
+          "unit": "accuracy points lost",
+          "expression": "(f16 - q4) / n * 100",
+          "inputs": [
+            {
+              "name": "f16",
+              "file": "results-full-dev/f16.json",
+              "pointer": "/correct",
+              "value": 647,
+              "file_sha256": "1dcba61ded9793829dd532f4fb6a7dd08913aaa9dfc2cfab69d66b69969a74ff",
+              "url": "https://github.com/zuhalsicim/sql-under-compression/blob/de7854c6c10dfb33b3329477a094388d0ccf203d/results-full-dev/f16.json"
+            },
+            {
+              "name": "n",
+              "file": "results-full-dev/f16.json",
+              "pointer": "/questions",
+              "value": 1034,
+              "file_sha256": "1dcba61ded9793829dd532f4fb6a7dd08913aaa9dfc2cfab69d66b69969a74ff",
+              "url": "https://github.com/zuhalsicim/sql-under-compression/blob/de7854c6c10dfb33b3329477a094388d0ccf203d/results-full-dev/f16.json"
+            },
+            {
+              "name": "q4",
+              "file": "results-full-dev/q4_k_m.json",
+              "pointer": "/correct",
+              "value": 614,
+              "file_sha256": "719b0d3bebb3211c06ccc949e4d5d2939abc13c71c530b34fd17b4fd61decd01",
+              "url": "https://github.com/zuhalsicim/sql-under-compression/blob/de7854c6c10dfb33b3329477a094388d0ccf203d/results-full-dev/q4_k_m.json"
+            }
+          ]
+        },
+        {
+          "name": "q4_correct",
+          "value": 614,
+          "decimals": 0,
+          "unit": "questions",
+          "expression": "q4",
+          "inputs": [
+            {
+              "name": "q4",
+              "file": "results-full-dev/q4_k_m.json",
+              "pointer": "/correct",
+              "value": 614,
+              "file_sha256": "719b0d3bebb3211c06ccc949e4d5d2939abc13c71c530b34fd17b4fd61decd01",
+              "url": "https://github.com/zuhalsicim/sql-under-compression/blob/de7854c6c10dfb33b3329477a094388d0ccf203d/results-full-dev/q4_k_m.json"
+            }
+          ]
+        },
+        {
+          "name": "f16_correct",
+          "value": 647,
+          "decimals": 0,
+          "unit": "questions",
+          "expression": "f16",
+          "inputs": [
+            {
+              "name": "f16",
+              "file": "results-full-dev/f16.json",
+              "pointer": "/correct",
+              "value": 647,
+              "file_sha256": "1dcba61ded9793829dd532f4fb6a7dd08913aaa9dfc2cfab69d66b69969a74ff",
+              "url": "https://github.com/zuhalsicim/sql-under-compression/blob/de7854c6c10dfb33b3329477a094388d0ccf203d/results-full-dev/f16.json"
+            }
+          ]
+        },
+        {
+          "name": "questions",
+          "value": 1034,
+          "decimals": 0,
+          "unit": "questions",
+          "expression": "n",
+          "inputs": [
+            {
+              "name": "n",
+              "file": "results-full-dev/f16.json",
+              "pointer": "/questions",
+              "value": 1034,
+              "file_sha256": "1dcba61ded9793829dd532f4fb6a7dd08913aaa9dfc2cfab69d66b69969a74ff",
+              "url": "https://github.com/zuhalsicim/sql-under-compression/blob/de7854c6c10dfb33b3329477a094388d0ccf203d/results-full-dev/f16.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tenant-guard",
+      "title": "tenant-guard",
+      "headline": "With PostgreSQL row-level security on, 0 of 252 cross-tenant reads and writes got through; with the app's query filter alone, 108 did.",
+      "value": 0,
+      "unit": "cross-tenant requests that got through",
+      "repo_url": "https://github.com/zuhalsicim/tenant-guard",
+      "proof_url": "https://github.com/zuhalsicim/tenant-guard/blob/8c9376b409071586599c1e4a0e743c86285977cb/results/isolation_matrix.json",
+      "commit": "8c9376b409071586599c1e4a0e743c86285977cb",
+      "figures": [
+        {
+          "name": "rls_leaks",
+          "value": 0,
+          "decimals": 0,
+          "unit": "cross-tenant requests that got through",
+          "expression": "rls",
+          "inputs": [
+            {
+              "name": "rls",
+              "file": "results/isolation_matrix.json",
+              "pointer": "/configurations/app filter + RLS (shipped)/cross_tenant_successes",
+              "value": 0,
+              "file_sha256": "5babb0a8f13261e7099e9c85952ab11cf85c2178165d2a110592913c0fa6da13",
+              "url": "https://github.com/zuhalsicim/tenant-guard/blob/8c9376b409071586599c1e4a0e743c86285977cb/results/isolation_matrix.json"
+            }
+          ]
+        },
+        {
+          "name": "attempts",
+          "value": 252,
+          "decimals": 0,
+          "unit": "cross-tenant requests",
+          "expression": "attempts",
+          "inputs": [
+            {
+              "name": "attempts",
+              "file": "results/isolation_matrix.json",
+              "pointer": "/configurations/app filter + RLS (shipped)/cross_tenant_attempts",
+              "value": 252,
+              "file_sha256": "5babb0a8f13261e7099e9c85952ab11cf85c2178165d2a110592913c0fa6da13",
+              "url": "https://github.com/zuhalsicim/tenant-guard/blob/8c9376b409071586599c1e4a0e743c86285977cb/results/isolation_matrix.json"
+            }
+          ]
+        },
+        {
+          "name": "filter_leaks",
+          "value": 108,
+          "decimals": 0,
+          "unit": "cross-tenant requests that got through",
+          "expression": "filter_only",
+          "inputs": [
+            {
+              "name": "filter_only",
+              "file": "results/isolation_matrix.json",
+              "pointer": "/configurations/app filter only/cross_tenant_successes",
+              "value": 108,
+              "file_sha256": "5babb0a8f13261e7099e9c85952ab11cf85c2178165d2a110592913c0fa6da13",
+              "url": "https://github.com/zuhalsicim/tenant-guard/blob/8c9376b409071586599c1e4a0e743c86285977cb/results/isolation_matrix.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "masking-roundtrip",
+      "title": "Masking round trip",
+      "headline": "Masking personal data before an LLM: rules plus spaCy still let 14 of 176 labelled values (8.0 %) through on 48 German and English texts. The model kept 95.1 % of placeholders unchanged, 98.7 % when the prompt asked it to.",
+      "value": 8.0,
+      "unit": "% of labelled values leaked",
+      "repo_url": "https://github.com/zuhalsicim/masking-roundtrip",
+      "proof_url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/detection.json",
+      "commit": "399fe2fe9f20796113575221a6e2c6a7b0e932b0",
+      "figures": [
+        {
+          "name": "leaked_share",
+          "value": 8.0,
+          "decimals": 1,
+          "unit": "% of labelled values leaked",
+          "expression": "leaked / labelled * 100",
+          "inputs": [
+            {
+              "name": "labelled",
+              "file": "results/detection.json",
+              "pointer": "/detectors/combined/labelled_spans",
+              "value": 176,
+              "file_sha256": "f2bf744099baebf912d927fad2306ccb09dca1c237425ec0e92f1a334709e901",
+              "url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/detection.json"
+            },
+            {
+              "name": "leaked",
+              "file": "results/detection.json",
+              "pointer": "/detectors/combined/leaked_spans",
+              "value": 14,
+              "file_sha256": "f2bf744099baebf912d927fad2306ccb09dca1c237425ec0e92f1a334709e901",
+              "url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/detection.json"
+            }
+          ]
+        },
+        {
+          "name": "leaked",
+          "value": 14,
+          "decimals": 0,
+          "unit": "values",
+          "expression": "leaked",
+          "inputs": [
+            {
+              "name": "leaked",
+              "file": "results/detection.json",
+              "pointer": "/detectors/combined/leaked_spans",
+              "value": 14,
+              "file_sha256": "f2bf744099baebf912d927fad2306ccb09dca1c237425ec0e92f1a334709e901",
+              "url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/detection.json"
+            }
+          ]
+        },
+        {
+          "name": "labelled",
+          "value": 176,
+          "decimals": 0,
+          "unit": "values",
+          "expression": "labelled",
+          "inputs": [
+            {
+              "name": "labelled",
+              "file": "results/detection.json",
+              "pointer": "/detectors/combined/labelled_spans",
+              "value": 176,
+              "file_sha256": "f2bf744099baebf912d927fad2306ccb09dca1c237425ec0e92f1a334709e901",
+              "url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/detection.json"
+            }
+          ]
+        },
+        {
+          "name": "documents",
+          "value": 48,
+          "decimals": 0,
+          "unit": "texts",
+          "expression": "documents",
+          "inputs": [
+            {
+              "name": "documents",
+              "file": "results/detection.json",
+              "pointer": "/detectors/combined/documents",
+              "value": 48,
+              "file_sha256": "f2bf744099baebf912d927fad2306ccb09dca1c237425ec0e92f1a334709e901",
+              "url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/detection.json"
+            }
+          ]
+        },
+        {
+          "name": "plain_exact",
+          "value": 95.1,
+          "decimals": 1,
+          "unit": "% of placeholders kept",
+          "expression": "plain * 100",
+          "inputs": [
+            {
+              "name": "plain",
+              "file": "results/roundtrip.json",
+              "pointer": "/summary/plain/exact_share",
+              "value": 0.9507042253521126,
+              "file_sha256": "e73652ebe94faf977e4a95f199375fc31acec6cc0e369962864e6b9d4f806415",
+              "url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/roundtrip.json"
+            }
+          ]
+        },
+        {
+          "name": "instructed_exact",
+          "value": 98.7,
+          "decimals": 1,
+          "unit": "% of placeholders kept",
+          "expression": "instructed * 100",
+          "inputs": [
+            {
+              "name": "instructed",
+              "file": "results/roundtrip.json",
+              "pointer": "/summary/instructed/exact_share",
+              "value": 0.9873417721518988,
+              "file_sha256": "e73652ebe94faf977e4a95f199375fc31acec6cc0e369962864e6b9d4f806415",
+              "url": "https://github.com/zuhalsicim/masking-roundtrip/blob/399fe2fe9f20796113575221a6e2c6a7b0e932b0/results/roundtrip.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "table-aware-chunking",
+      "title": "Table-aware chunking",
+      "headline": "Keeping tables whole in RAG chunks finds the evidence more often than fixed token windows: +9.3 recall@5 points at 256 tokens and +11.7 at 128, on 1,147 FinQA test questions.",
+      "value": 9.3,
+      "unit": "recall@5 points",
+      "repo_url": "https://github.com/zuhalsicim/table-aware-chunking",
+      "proof_url": "https://github.com/zuhalsicim/table-aware-chunking/blob/27858d2920222775e5f6b0552309c4b96bb1a63e/results/comparisons.json",
+      "commit": "27858d2920222775e5f6b0552309c4b96bb1a63e",
+      "figures": [
+        {
+          "name": "gain_large",
+          "value": 9.3,
+          "decimals": 1,
+          "unit": "recall@5 points",
+          "expression": "gain_large * 100",
+          "inputs": [
+            {
+              "name": "gain_large",
+              "file": "results/comparisons.json",
+              "pointer": "/e5-small/0/difference",
+              "value": 0.09326521360069748,
+              "file_sha256": "d002be85c30d4849bcf5d56c1f6a0c373f5f194e8b365320472eb2b21e5baac2",
+              "url": "https://github.com/zuhalsicim/table-aware-chunking/blob/27858d2920222775e5f6b0552309c4b96bb1a63e/results/comparisons.json"
+            }
+          ]
+        },
+        {
+          "name": "budget_large",
+          "value": 256,
+          "decimals": 0,
+          "unit": "tokens",
+          "expression": "budget_large",
+          "inputs": [
+            {
+              "name": "budget_large",
+              "file": "results/comparisons.json",
+              "pointer": "/e5-small/0/budget",
+              "value": 256,
+              "file_sha256": "d002be85c30d4849bcf5d56c1f6a0c373f5f194e8b365320472eb2b21e5baac2",
+              "url": "https://github.com/zuhalsicim/table-aware-chunking/blob/27858d2920222775e5f6b0552309c4b96bb1a63e/results/comparisons.json"
+            }
+          ]
+        },
+        {
+          "name": "gain_small",
+          "value": 11.7,
+          "decimals": 1,
+          "unit": "recall@5 points",
+          "expression": "gain_small * 100",
+          "inputs": [
+            {
+              "name": "gain_small",
+              "file": "results/comparisons.json",
+              "pointer": "/e5-small/60/difference",
+              "value": 0.11668099389712293,
+              "file_sha256": "d002be85c30d4849bcf5d56c1f6a0c373f5f194e8b365320472eb2b21e5baac2",
+              "url": "https://github.com/zuhalsicim/table-aware-chunking/blob/27858d2920222775e5f6b0552309c4b96bb1a63e/results/comparisons.json"
+            }
+          ]
+        },
+        {
+          "name": "budget_small",
+          "value": 128,
+          "decimals": 0,
+          "unit": "tokens",
+          "expression": "budget_small",
+          "inputs": [
+            {
+              "name": "budget_small",
+              "file": "results/comparisons.json",
+              "pointer": "/e5-small/60/budget",
+              "value": 128,
+              "file_sha256": "d002be85c30d4849bcf5d56c1f6a0c373f5f194e8b365320472eb2b21e5baac2",
+              "url": "https://github.com/zuhalsicim/table-aware-chunking/blob/27858d2920222775e5f6b0552309c4b96bb1a63e/results/comparisons.json"
+            }
+          ]
+        },
+        {
+          "name": "questions",
+          "value": 1147,
+          "decimals": 0,
+          "unit": "questions",
+          "expression": "questions",
+          "inputs": [
+            {
+              "name": "questions",
+              "file": "results/comparisons.json",
+              "pointer": "/e5-small/0/questions",
+              "value": 1147,
+              "file_sha256": "d002be85c30d4849bcf5d56c1f6a0c373f5f194e8b365320472eb2b21e5baac2",
+              "url": "https://github.com/zuhalsicim/table-aware-chunking/blob/27858d2920222775e5f6b0552309c4b96bb1a63e/results/comparisons.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "retrieval-model-choice",
+      "title": "Retrieval model choice",
+      "headline": "On 1,025 GermanDPR questions, e5-small encodes the corpus 3.8 times as fast as e5-base, and the 1.4-point nDCG@10 gap between them is not significant (p = 0.059).",
+      "value": 3.8,
+      "unit": "times as fast",
+      "repo_url": "https://github.com/zuhalsicim/retrieval-model-choice",
+      "proof_url": "https://github.com/zuhalsicim/retrieval-model-choice/blob/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results/comparisons.json",
+      "commit": "47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a",
+      "figures": [
+        {
+          "name": "speedup",
+          "value": 3.8,
+          "decimals": 1,
+          "unit": "times as fast",
+          "expression": "base_seconds / small_seconds",
+          "inputs": [
+            {
+              "name": "base_seconds",
+              "file": "results/retrieval/e5-base.json",
+              "pointer": "/corpus_encode_seconds",
+              "value": 814.4050279999938,
+              "file_sha256": "61b597f02bf528e3aa93f74ee800b7e2d0269728de7bd0b01363151075b1b4fe",
+              "url": "https://github.com/zuhalsicim/retrieval-model-choice/blob/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results/retrieval/e5-base.json"
+            },
+            {
+              "name": "small_seconds",
+              "file": "results/retrieval/e5-small.json",
+              "pointer": "/corpus_encode_seconds",
+              "value": 214.56663499999559,
+              "file_sha256": "8c42af1261b8fc5e64361ed6b57e9a11f3243a345c0f79df78a208185bf8afa1",
+              "url": "https://github.com/zuhalsicim/retrieval-model-choice/blob/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results/retrieval/e5-small.json"
+            }
+          ]
+        },
+        {
+          "name": "queries",
+          "value": 1025,
+          "decimals": 0,
+          "unit": "questions",
+          "expression": "queries",
+          "inputs": [
+            {
+              "name": "queries",
+              "file": "results/comparisons.json",
+              "pointer": "/embedding/0/queries",
+              "value": 1025,
+              "file_sha256": "4b49dd3d2ba511c4b312455c60631ae37e1d5cad4208a6bdafc19f04c434da06",
+              "url": "https://github.com/zuhalsicim/retrieval-model-choice/blob/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results/comparisons.json"
+            }
+          ]
+        },
+        {
+          "name": "gap",
+          "value": 1.4,
+          "decimals": 1,
+          "unit": "nDCG@10 points",
+          "expression": "difference * 100",
+          "inputs": [
+            {
+              "name": "difference",
+              "file": "results/comparisons.json",
+              "pointer": "/embedding/0/difference",
+              "value": 0.014459549924397538,
+              "file_sha256": "4b49dd3d2ba511c4b312455c60631ae37e1d5cad4208a6bdafc19f04c434da06",
+              "url": "https://github.com/zuhalsicim/retrieval-model-choice/blob/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results/comparisons.json"
+            }
+          ]
+        },
+        {
+          "name": "p",
+          "value": 0.059,
+          "decimals": 3,
+          "unit": "p-value",
+          "expression": "p",
+          "inputs": [
+            {
+              "name": "p",
+              "file": "results/comparisons.json",
+              "pointer": "/embedding/0/p_clustered",
+              "value": 0.05909409059094091,
+              "file_sha256": "4b49dd3d2ba511c4b312455c60631ae37e1d5cad4208a6bdafc19f04c434da06",
+              "url": "https://github.com/zuhalsicim/retrieval-model-choice/blob/47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a/results/comparisons.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cooling-surrogate",
+      "title": "Cooling surrogate",
+      "headline": "A neural surrogate for a verified cooling solver: 0.055 % mean cooling-time error, 1,266 times faster per request. Its int8 copy failed a physics check in 749 of 1,000 test cases, so the promotion gate blocked it.",
+      "value": 0.055,
+      "unit": "% mean cooling-time error",
+      "repo_url": "https://github.com/zuhalsicim/cooling-surrogate",
+      "proof_url": "https://github.com/zuhalsicim/cooling-surrogate/blob/b345d258e6c71d80317ef280a71a3ebc0e884cf0/results/evaluation.json",
+      "commit": "b345d258e6c71d80317ef280a71a3ebc0e884cf0",
+      "figures": [
+        {
+          "name": "error",
+          "value": 0.055,
+          "decimals": 3,
+          "unit": "% mean cooling-time error",
+          "expression": "error * 100",
+          "inputs": [
+            {
+              "name": "error",
+              "file": "results/evaluation.json",
+              "pointer": "/1/test/t_cool_rel_error_mean/value",
+              "value": 0.0005518828091907373,
+              "file_sha256": "9aed1fe44b57030f7ec198114d0eab8060c6e811d0605fa784324565185eb243",
+              "url": "https://github.com/zuhalsicim/cooling-surrogate/blob/b345d258e6c71d80317ef280a71a3ebc0e884cf0/results/evaluation.json"
+            }
+          ]
+        },
+        {
+          "name": "speedup",
+          "value": 1266,
+          "decimals": 0,
+          "unit": "times faster",
+          "expression": "speedup",
+          "inputs": [
+            {
+              "name": "speedup",
+              "file": "results/speed.json",
+              "pointer": "/models/v1 mlp-256x3/speedup_single_vs_solver",
+              "value": 1265.8676495781544,
+              "file_sha256": "1bd3a4ee9ea883f0299e064bac0d56f3398fde70fbafe468526ae629fb604694",
+              "url": "https://github.com/zuhalsicim/cooling-surrogate/blob/b345d258e6c71d80317ef280a71a3ebc0e884cf0/results/speed.json"
+            }
+          ]
+        },
+        {
+          "name": "int8_failing",
+          "value": 749,
+          "decimals": 0,
+          "unit": "test cases",
+          "expression": "int8_failing",
+          "inputs": [
+            {
+              "name": "int8_failing",
+              "file": "results/evaluation.json",
+              "pointer": "/3/test/cases_failing_any_check",
+              "value": 749,
+              "file_sha256": "9aed1fe44b57030f7ec198114d0eab8060c6e811d0605fa784324565185eb243",
+              "url": "https://github.com/zuhalsicim/cooling-surrogate/blob/b345d258e6c71d80317ef280a71a3ebc0e884cf0/results/evaluation.json"
+            }
+          ]
+        },
+        {
+          "name": "int8_cases",
+          "value": 1000,
+          "decimals": 0,
+          "unit": "test cases",
+          "expression": "int8_cases",
+          "inputs": [
+            {
+              "name": "int8_cases",
+              "file": "results/evaluation.json",
+              "pointer": "/3/test/n",
+              "value": 1000,
+              "file_sha256": "9aed1fe44b57030f7ec198114d0eab8060c6e811d0605fa784324565185eb243",
+              "url": "https://github.com/zuhalsicim/cooling-surrogate/blob/b345d258e6c71d80317ef280a71a3ebc0e884cf0/results/evaluation.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gpu-fleet-scheduling",
+      "title": "GPU fleet scheduling",
+      "headline": "On a replay of the Alibaba PAI trace, a scheduler that knows each GPU's type cuts mean job completion time by 53 % against a type-blind one, lower in 10 of 10 seeds. With every assumed speed gap halved, the gain is 30.5 %.",
+      "value": 53,
+      "unit": "% shorter mean job completion time",
+      "repo_url": "https://github.com/zuhalsicim/gpu-fleet-scheduling",
+      "proof_url": "https://github.com/zuhalsicim/gpu-fleet-scheduling/blob/2eff3b53a9257c662e34c92d4859536ba6da6e1e/results/main.json",
+      "commit": "2eff3b53a9257c662e34c92d4859536ba6da6e1e",
+      "figures": [
+        {
+          "name": "gain",
+          "value": 53,
+          "decimals": 0,
+          "unit": "% shorter mean job completion time",
+          "expression": "-change * 100",
+          "inputs": [
+            {
+              "name": "change",
+              "file": "results/main.json",
+              "pointer": "/comparisons/0/mean_jct/mean",
+              "value": -0.5289685726009391,
+              "file_sha256": "086a79fce48cccda8aeaa086ff0c8715778e022cfc0f487fbdafa21db96f2e17",
+              "url": "https://github.com/zuhalsicim/gpu-fleet-scheduling/blob/2eff3b53a9257c662e34c92d4859536ba6da6e1e/results/main.json"
+            }
+          ]
+        },
+        {
+          "name": "lower_in",
+          "value": 10,
+          "decimals": 0,
+          "unit": "seeds",
+          "expression": "lower_in",
+          "inputs": [
+            {
+              "name": "lower_in",
+              "file": "results/main.json",
+              "pointer": "/comparisons/0/mean_jct/b_lower_in",
+              "value": 10,
+              "file_sha256": "086a79fce48cccda8aeaa086ff0c8715778e022cfc0f487fbdafa21db96f2e17",
+              "url": "https://github.com/zuhalsicim/gpu-fleet-scheduling/blob/2eff3b53a9257c662e34c92d4859536ba6da6e1e/results/main.json"
+            }
+          ]
+        },
+        {
+          "name": "seeds",
+          "value": 10,
+          "decimals": 0,
+          "unit": "seeds",
+          "expression": "seeds",
+          "inputs": [
+            {
+              "name": "seeds",
+              "file": "results/main.json",
+              "pointer": "/comparisons/0/mean_jct/seeds",
+              "value": 10,
+              "file_sha256": "086a79fce48cccda8aeaa086ff0c8715778e022cfc0f487fbdafa21db96f2e17",
+              "url": "https://github.com/zuhalsicim/gpu-fleet-scheduling/blob/2eff3b53a9257c662e34c92d4859536ba6da6e1e/results/main.json"
+            }
+          ]
+        },
+        {
+          "name": "gain_halved",
+          "value": 30.5,
+          "decimals": 1,
+          "unit": "% shorter mean job completion time",
+          "expression": "-change_halved * 100",
+          "inputs": [
+            {
+              "name": "change_halved",
+              "file": "results/sensitivity.json",
+              "pointer": "/comparisons/3/mean_jct/mean",
+              "value": -0.3047633281676906,
+              "file_sha256": "ad198fa92150dacd4b52db7030e4596cf20cac7fe53f4a681c09d21c35494be0",
+              "url": "https://github.com/zuhalsicim/gpu-fleet-scheduling/blob/2eff3b53a9257c662e34c92d4859536ba6da6e1e/results/sensitivity.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mixed-precision-stencils",
+      "title": "Mixed-precision stencils",
+      "headline": "In a climate-style diffusion stencil, float32 rounds away 84.5 % of the small temperature updates. Storing the offset from a reference temperature brings the error down to 0.325 % of the scheme's own discretisation error.",
+      "value": 84.5,
+      "unit": "% of updates lost",
+      "repo_url": "https://github.com/zuhalsicim/mixed-precision-stencils",
+      "proof_url": "https://github.com/zuhalsicim/mixed-precision-stencils/blob/66bf35b17b04ec55768904b55617fd1b894c3219/results/diffusion.json",
+      "commit": "66bf35b17b04ec55768904b55617fd1b894c3219",
+      "figures": [
+        {
+          "name": "lost_share",
+          "value": 84.5,
+          "decimals": 1,
+          "unit": "% of updates lost",
+          "expression": "lost * 100",
+          "inputs": [
+            {
+              "name": "lost",
+              "file": "results/diffusion.json",
+              "pointer": "/variants/f32/lost_share",
+              "value": 0.8453417577975468,
+              "file_sha256": "ccdbeb0276593ed2f63806716ad0d3820b60104800539d52da1171169d711b92",
+              "url": "https://github.com/zuhalsicim/mixed-precision-stencils/blob/66bf35b17b04ec55768904b55617fd1b894c3219/results/diffusion.json"
+            }
+          ]
+        },
+        {
+          "name": "offset_error",
+          "value": 0.325,
+          "decimals": 3,
+          "unit": "% of the discretisation error",
+          "expression": "offset * 100",
+          "inputs": [
+            {
+              "name": "offset",
+              "file": "results/diffusion.json",
+              "pointer": "/rounding_vs_discretisation/f32-perturbation/median",
+              "value": 0.003252147360710173,
+              "file_sha256": "ccdbeb0276593ed2f63806716ad0d3820b60104800539d52da1171169d711b92",
+              "url": "https://github.com/zuhalsicim/mixed-precision-stencils/blob/66bf35b17b04ec55768904b55617fd1b894c3219/results/diffusion.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "differentiable-optics",
+      "title": "Differentiable optics",
+      "headline": "Phase masks optimised with jax.grad reach a median RMS error of 0.0735 on a top-hat target, against 0.196 for Gerchberg-Saxton.",
+      "value": 0.0735,
+      "unit": "median RMS error",
+      "repo_url": "https://github.com/zuhalsicim/differentiable-optics",
+      "proof_url": "https://github.com/zuhalsicim/differentiable-optics/blob/67acc88245b52a979da41faf0376f1f2381d109a/results/design.json",
+      "commit": "67acc88245b52a979da41faf0376f1f2381d109a",
+      "figures": [
+        {
+          "name": "adam_error",
+          "value": 0.0735,
+          "decimals": 4,
+          "unit": "median RMS error",
+          "expression": "adam",
+          "inputs": [
+            {
+              "name": "adam",
+              "file": "results/design.json",
+              "pointer": "/targets/top-hat/adam/checkpoints/400/err_median",
+              "value": 0.07348012564060515,
+              "file_sha256": "eeb00953dc31e655b8e78fca2870228ea2685d05499b37539f2f3f8a3b0ea8ad",
+              "url": "https://github.com/zuhalsicim/differentiable-optics/blob/67acc88245b52a979da41faf0376f1f2381d109a/results/design.json"
+            }
+          ]
+        },
+        {
+          "name": "gs_error",
+          "value": 0.196,
+          "decimals": 3,
+          "unit": "median RMS error",
+          "expression": "gs",
+          "inputs": [
+            {
+              "name": "gs",
+              "file": "results/design.json",
+              "pointer": "/targets/top-hat/gs/checkpoints/400/err_median",
+              "value": 0.19626154973342186,
+              "file_sha256": "eeb00953dc31e655b8e78fca2870228ea2685d05499b37539f2f3f8a3b0ea8ad",
+              "url": "https://github.com/zuhalsicim/differentiable-optics/blob/67acc88245b52a979da41faf0376f1f2381d109a/results/design.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quantum-vs-classical",
+      "title": "Quantum vs classical",
+      "headline": "No quantum model was significantly better than the best classical one on any dataset. On breast cancer data the best quantum model scored 0.7 accuracy points lower, behind in 9 of 10 seeds.",
+      "value": 0.7,
+      "unit": "accuracy points behind",
+      "repo_url": "https://github.com/zuhalsicim/quantum-vs-classical",
+      "proof_url": "https://github.com/zuhalsicim/quantum-vs-classical/blob/352bae64a760b83192af487eab8bdbf6548260a9/results/summary.json",
+      "commit": "352bae64a760b83192af487eab8bdbf6548260a9",
+      "figures": [
+        {
+          "name": "gap",
+          "value": 0.7,
+          "decimals": 1,
+          "unit": "accuracy points behind",
+          "expression": "-difference * 100",
+          "inputs": [
+            {
+              "name": "difference",
+              "file": "results/summary.json",
+              "pointer": "/main/breast_cancer_4/best_quantum_minus_best_classical/mean",
+              "value": -0.007,
+              "file_sha256": "8ceecc6c67b1f81983d9675cf646d5f4e1bbcbeabf066befc0e5540d5d1d79e7",
+              "url": "https://github.com/zuhalsicim/quantum-vs-classical/blob/352bae64a760b83192af487eab8bdbf6548260a9/results/summary.json"
+            }
+          ]
+        },
+        {
+          "name": "losses",
+          "value": 9,
+          "decimals": 0,
+          "unit": "seeds",
+          "expression": "losses",
+          "inputs": [
+            {
+              "name": "losses",
+              "file": "results/summary.json",
+              "pointer": "/main/breast_cancer_4/best_quantum_minus_best_classical/losses",
+              "value": 9,
+              "file_sha256": "8ceecc6c67b1f81983d9675cf646d5f4e1bbcbeabf066befc0e5540d5d1d79e7",
+              "url": "https://github.com/zuhalsicim/quantum-vs-classical/blob/352bae64a760b83192af487eab8bdbf6548260a9/results/summary.json"
+            }
+          ]
+        },
+        {
+          "name": "seeds",
+          "value": 10,
+          "decimals": 0,
+          "unit": "seeds",
+          "expression": "seeds",
+          "inputs": [
+            {
+              "name": "seeds",
+              "file": "results/summary.json",
+              "pointer": "/main/breast_cancer_4/best_quantum_minus_best_classical/n",
+              "value": 10,
+              "file_sha256": "8ceecc6c67b1f81983d9675cf646d5f4e1bbcbeabf066befc0e5540d5d1d79e7",
+              "url": "https://github.com/zuhalsicim/quantum-vs-classical/blob/352bae64a760b83192af487eab8bdbf6548260a9/results/summary.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sim-tools-mcp",
+      "title": "Simulation tools over MCP",
+      "headline": "Of 694 tool calls that the cooling surrogate must not answer, it answered 0; they went to the solver or were refused.",
+      "value": 0,
+      "unit": "calls answered by the surrogate",
+      "repo_url": "https://github.com/zuhalsicim/sim-tools-mcp",
+      "proof_url": "https://github.com/zuhalsicim/sim-tools-mcp/blob/d44abeaffe45cad051eb650c963e2b004512a0e8/results/safety.json",
+      "commit": "d44abeaffe45cad051eb650c963e2b004512a0e8",
+      "figures": [
+        {
+          "name": "silent_answers",
+          "value": 0,
+          "decimals": 0,
+          "unit": "calls answered by the surrogate",
+          "expression": "battery_silent + fuzz_silent",
+          "inputs": [
+            {
+              "name": "battery_silent",
+              "file": "results/safety.json",
+              "pointer": "/battery/silent_surrogate_answers",
+              "value": 0,
+              "file_sha256": "0fcabda6e46d9390008f519cb7c520d58b1044b2d66bf15f43220e7956b2a129",
+              "url": "https://github.com/zuhalsicim/sim-tools-mcp/blob/d44abeaffe45cad051eb650c963e2b004512a0e8/results/safety.json"
+            },
+            {
+              "name": "fuzz_silent",
+              "file": "results/safety.json",
+              "pointer": "/fuzz/silent_surrogate_answers",
+              "value": 0,
+              "file_sha256": "0fcabda6e46d9390008f519cb7c520d58b1044b2d66bf15f43220e7956b2a129",
+              "url": "https://github.com/zuhalsicim/sim-tools-mcp/blob/d44abeaffe45cad051eb650c963e2b004512a0e8/results/safety.json"
+            }
+          ]
+        },
+        {
+          "name": "must_not_answer",
+          "value": 694,
+          "decimals": 0,
+          "unit": "calls",
+          "expression": "battery_calls + fuzz_refuse + fuzz_solver",
+          "inputs": [
+            {
+              "name": "battery_calls",
+              "file": "results/safety.json",
+              "pointer": "/battery/calls",
+              "value": 74,
+              "file_sha256": "0fcabda6e46d9390008f519cb7c520d58b1044b2d66bf15f43220e7956b2a129",
+              "url": "https://github.com/zuhalsicim/sim-tools-mcp/blob/d44abeaffe45cad051eb650c963e2b004512a0e8/results/safety.json"
+            },
+            {
+              "name": "fuzz_refuse",
+              "file": "results/safety.json",
+              "pointer": "/fuzz/expected/refuse",
+              "value": 395,
+              "file_sha256": "0fcabda6e46d9390008f519cb7c520d58b1044b2d66bf15f43220e7956b2a129",
+              "url": "https://github.com/zuhalsicim/sim-tools-mcp/blob/d44abeaffe45cad051eb650c963e2b004512a0e8/results/safety.json"
+            },
+            {
+              "name": "fuzz_solver",
+              "file": "results/safety.json",
+              "pointer": "/fuzz/expected/solver",
+              "value": 225,
+              "file_sha256": "0fcabda6e46d9390008f519cb7c520d58b1044b2d66bf15f43220e7956b2a129",
+              "url": "https://github.com/zuhalsicim/sim-tools-mcp/blob/d44abeaffe45cad051eb650c963e2b004512a0e8/results/safety.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

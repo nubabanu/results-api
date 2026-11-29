@@ -1,0 +1,454 @@
+# Input of scripts/build_data.py: where each number on /v1/projects comes from.
+#
+# Every input is "<path in the repository>#<JSON pointer>" and is read with
+# `git show <commit>:<path>`. A figure is an arithmetic expression over the inputs,
+# rounded to `decimals`, and must equal `expected`, the value published for it.
+# Headlines take numbers only from {figure} placeholders; a digit typed into the
+# text itself stops the build.
+
+[[projects]]
+slug = "sql-under-compression"
+title = "SQL under compression"
+repo = "sql-under-compression"
+commit = "de7854c6c10dfb33b3329477a094388d0ccf203d"
+proof = "results-full-dev"
+headline = "At 4-bit (q4_k_m), Qwen2.5-Coder-1.5B answers {q4_correct} of {questions} Spider dev questions correctly, against {f16_correct} at f16: {loss} accuracy points lower."
+headline_figure = "loss"
+
+[projects.inputs]
+f16 = "results-full-dev/f16.json#/correct"
+q4 = "results-full-dev/q4_k_m.json#/correct"
+n = "results-full-dev/f16.json#/questions"
+
+[[projects.figures]]
+name = "loss"
+expression = "(f16 - q4) / n * 100"
+decimals = 1
+expected = 3.2
+unit = "accuracy points lost"
+
+[[projects.figures]]
+name = "q4_correct"
+expression = "q4"
+decimals = 0
+expected = 614
+unit = "questions"
+
+[[projects.figures]]
+name = "f16_correct"
+expression = "f16"
+decimals = 0
+expected = 647
+unit = "questions"
+
+[[projects.figures]]
+name = "questions"
+expression = "n"
+decimals = 0
+expected = 1034
+unit = "questions"
+
+
+[[projects]]
+slug = "tenant-guard"
+title = "tenant-guard"
+repo = "tenant-guard"
+commit = "8c9376b409071586599c1e4a0e743c86285977cb"
+proof = "results/isolation_matrix.json"
+headline = "With PostgreSQL row-level security on, {rls_leaks} of {attempts} cross-tenant reads and writes got through; with the app's query filter alone, {filter_leaks} did."
+headline_figure = "rls_leaks"
+
+[projects.inputs]
+rls = "results/isolation_matrix.json#/configurations/app filter + RLS (shipped)/cross_tenant_successes"
+attempts = "results/isolation_matrix.json#/configurations/app filter + RLS (shipped)/cross_tenant_attempts"
+filter_only = "results/isolation_matrix.json#/configurations/app filter only/cross_tenant_successes"
+
+[[projects.figures]]
+name = "rls_leaks"
+expression = "rls"
+decimals = 0
+expected = 0
+unit = "cross-tenant requests that got through"
+
+[[projects.figures]]
+name = "attempts"
+expression = "attempts"
+decimals = 0
+expected = 252
+unit = "cross-tenant requests"
+
+[[projects.figures]]
+name = "filter_leaks"
+expression = "filter_only"
+decimals = 0
+expected = 108
+unit = "cross-tenant requests that got through"
+
+
+[[projects]]
+slug = "masking-roundtrip"
+title = "Masking round trip"
+repo = "masking-roundtrip"
+commit = "399fe2fe9f20796113575221a6e2c6a7b0e932b0"
+proof = "results/detection.json"
+headline = "Masking personal data before an LLM: rules plus spaCy still let {leaked} of {labelled} labelled values ({leaked_share} %) through on {documents} German and English texts. The model kept {plain_exact} % of placeholders unchanged, {instructed_exact} % when the prompt asked it to."
+headline_figure = "leaked_share"
+
+[projects.inputs]
+leaked = "results/detection.json#/detectors/combined/leaked_spans"
+labelled = "results/detection.json#/detectors/combined/labelled_spans"
+documents = "results/detection.json#/detectors/combined/documents"
+plain = "results/roundtrip.json#/summary/plain/exact_share"
+instructed = "results/roundtrip.json#/summary/instructed/exact_share"
+
+[[projects.figures]]
+name = "leaked_share"
+expression = "leaked / labelled * 100"
+decimals = 1
+expected = 8.0
+unit = "% of labelled values leaked"
+
+[[projects.figures]]
+name = "leaked"
+expression = "leaked"
+decimals = 0
+expected = 14
+unit = "values"
+
+[[projects.figures]]
+name = "labelled"
+expression = "labelled"
+decimals = 0
+expected = 176
+unit = "values"
+
+[[projects.figures]]
+name = "documents"
+expression = "documents"
+decimals = 0
+expected = 48
+unit = "texts"
+
+[[projects.figures]]
+name = "plain_exact"
+expression = "plain * 100"
+decimals = 1
+expected = 95.1
+unit = "% of placeholders kept"
+
+[[projects.figures]]
+name = "instructed_exact"
+expression = "instructed * 100"
+decimals = 1
+expected = 98.7
+unit = "% of placeholders kept"
+
+
+[[projects]]
+slug = "table-aware-chunking"
+title = "Table-aware chunking"
+repo = "table-aware-chunking"
+commit = "27858d2920222775e5f6b0552309c4b96bb1a63e"
+proof = "results/comparisons.json"
+headline = "Keeping tables whole in RAG chunks finds the evidence more often than fixed token windows: +{gain_large} recall@5 points at {budget_large} tokens and +{gain_small} at {budget_small}, on {questions} FinQA test questions."
+headline_figure = "gain_large"
+
+[projects.inputs]
+gain_large = "results/comparisons.json#/e5-small/0/difference"
+budget_large = "results/comparisons.json#/e5-small/0/budget"
+gain_small = "results/comparisons.json#/e5-small/60/difference"
+budget_small = "results/comparisons.json#/e5-small/60/budget"
+questions = "results/comparisons.json#/e5-small/0/questions"
+
+[[projects.figures]]
+name = "gain_large"
+expression = "gain_large * 100"
+decimals = 1
+expected = 9.3
+unit = "recall@5 points"
+
+[[projects.figures]]
+name = "budget_large"
+expression = "budget_large"
+decimals = 0
+expected = 256
+unit = "tokens"
+
+[[projects.figures]]
+name = "gain_small"
+expression = "gain_small * 100"
+decimals = 1
+expected = 11.7
+unit = "recall@5 points"
+
+[[projects.figures]]
+name = "budget_small"
+expression = "budget_small"
+decimals = 0
+expected = 128
+unit = "tokens"
+
+[[projects.figures]]
+name = "questions"
+expression = "questions"
+decimals = 0
+expected = 1147
+unit = "questions"
+
+
+[[projects]]
+slug = "retrieval-model-choice"
+title = "Retrieval model choice"
+repo = "retrieval-model-choice"
+# The local HEAD has one unpushed code-only commit; this is the newest pushed commit
+# and its results/ folder is identical.
+commit = "47e567b9a3ca9e9f3e1ccd6431cbeaf65163628a"
+proof = "results/comparisons.json"
+headline = "On {queries} GermanDPR questions, e5-small encodes the corpus {speedup} times as fast as e5-base, and the {gap}-point nDCG@10 gap between them is not significant (p = {p})."
+headline_figure = "speedup"
+
+[projects.inputs]
+queries = "results/comparisons.json#/embedding/0/queries"
+difference = "results/comparisons.json#/embedding/0/difference"
+p = "results/comparisons.json#/embedding/0/p_clustered"
+base_seconds = "results/retrieval/e5-base.json#/corpus_encode_seconds"
+small_seconds = "results/retrieval/e5-small.json#/corpus_encode_seconds"
+
+[[projects.figures]]
+name = "speedup"
+expression = "base_seconds / small_seconds"
+decimals = 1
+expected = 3.8
+unit = "times as fast"
+
+[[projects.figures]]
+name = "queries"
+expression = "queries"
+decimals = 0
+expected = 1025
+unit = "questions"
+
+[[projects.figures]]
+name = "gap"
+expression = "difference * 100"
+decimals = 1
+expected = 1.4
+unit = "nDCG@10 points"
+
+[[projects.figures]]
+name = "p"
+expression = "p"
+decimals = 3
+expected = 0.059
+unit = "p-value"
+
+
+[[projects]]
+slug = "cooling-surrogate"
+title = "Cooling surrogate"
+repo = "cooling-surrogate"
+commit = "b345d258e6c71d80317ef280a71a3ebc0e884cf0"
+proof = "results/evaluation.json"
+headline = "A neural surrogate for a verified cooling solver: {error} % mean cooling-time error, {speedup} times faster per request. Its int8 copy failed a physics check in {int8_failing} of {int8_cases} test cases, so the promotion gate blocked it."
+headline_figure = "error"
+
+[projects.inputs]
+error = "results/evaluation.json#/1/test/t_cool_rel_error_mean/value"
+speedup = "results/speed.json#/models/v1 mlp-256x3/speedup_single_vs_solver"
+int8_failing = "results/evaluation.json#/3/test/cases_failing_any_check"
+int8_cases = "results/evaluation.json#/3/test/n"
+
+[[projects.figures]]
+name = "error"
+expression = "error * 100"
+decimals = 3
+expected = 0.055
+unit = "% mean cooling-time error"
+
+[[projects.figures]]
+name = "speedup"
+expression = "speedup"
+decimals = 0
+expected = 1266
+unit = "times faster"
+
+[[projects.figures]]
+name = "int8_failing"
+expression = "int8_failing"
+decimals = 0
+expected = 749
+unit = "test cases"
+
+[[projects.figures]]
+name = "int8_cases"
+expression = "int8_cases"
+decimals = 0
+expected = 1000
+unit = "test cases"
+
+
+[[projects]]
+slug = "gpu-fleet-scheduling"
+title = "GPU fleet scheduling"
+repo = "gpu-fleet-scheduling"
+commit = "2eff3b53a9257c662e34c92d4859536ba6da6e1e"
+proof = "results/main.json"
+headline = "On a replay of the Alibaba PAI trace, a scheduler that knows each GPU's type cuts mean job completion time by {gain} % against a type-blind one, lower in {lower_in} of {seeds} seeds. With every assumed speed gap halved, the gain is {gain_halved} %."
+headline_figure = "gain"
+
+[projects.inputs]
+change = "results/main.json#/comparisons/0/mean_jct/mean"
+lower_in = "results/main.json#/comparisons/0/mean_jct/b_lower_in"
+seeds = "results/main.json#/comparisons/0/mean_jct/seeds"
+change_halved = "results/sensitivity.json#/comparisons/3/mean_jct/mean"
+
+[[projects.figures]]
+name = "gain"
+expression = "-change * 100"
+decimals = 0
+expected = 53
+unit = "% shorter mean job completion time"
+
+[[projects.figures]]
+name = "lower_in"
+expression = "lower_in"
+decimals = 0
+expected = 10
+unit = "seeds"
+
+[[projects.figures]]
+name = "seeds"
+expression = "seeds"
+decimals = 0
+expected = 10
+unit = "seeds"
+
+[[projects.figures]]
+name = "gain_halved"
+expression = "-change_halved * 100"
+decimals = 1
+expected = 30.5
+unit = "% shorter mean job completion time"
+
+
+[[projects]]
+slug = "mixed-precision-stencils"
+title = "Mixed-precision stencils"
+repo = "mixed-precision-stencils"
+commit = "66bf35b17b04ec55768904b55617fd1b894c3219"
+proof = "results/diffusion.json"
+headline = "In a climate-style diffusion stencil, float32 rounds away {lost_share} % of the small temperature updates. Storing the offset from a reference temperature brings the error down to {offset_error} % of the scheme's own discretisation error."
+headline_figure = "lost_share"
+
+[projects.inputs]
+lost = "results/diffusion.json#/variants/f32/lost_share"
+offset = "results/diffusion.json#/rounding_vs_discretisation/f32-perturbation/median"
+
+[[projects.figures]]
+name = "lost_share"
+expression = "lost * 100"
+decimals = 1
+expected = 84.5
+unit = "% of updates lost"
+
+[[projects.figures]]
+name = "offset_error"
+expression = "offset * 100"
+decimals = 3
+expected = 0.325
+unit = "% of the discretisation error"
+
+
+[[projects]]
+slug = "differentiable-optics"
+title = "Differentiable optics"
+repo = "differentiable-optics"
+commit = "67acc88245b52a979da41faf0376f1f2381d109a"
+proof = "results/design.json"
+headline = "Phase masks optimised with jax.grad reach a median RMS error of {adam_error} on a top-hat target, against {gs_error} for Gerchberg-Saxton."
+headline_figure = "adam_error"
+
+[projects.inputs]
+adam = "results/design.json#/targets/top-hat/adam/checkpoints/400/err_median"
+gs = "results/design.json#/targets/top-hat/gs/checkpoints/400/err_median"
+
+[[projects.figures]]
+name = "adam_error"
+expression = "adam"
+decimals = 4
+expected = 0.0735
+unit = "median RMS error"
+
+[[projects.figures]]
+name = "gs_error"
+expression = "gs"
+decimals = 3
+expected = 0.196
+unit = "median RMS error"
+
+
+[[projects]]
+slug = "quantum-vs-classical"
+title = "Quantum vs classical"
+repo = "quantum-vs-classical"
+commit = "352bae64a760b83192af487eab8bdbf6548260a9"
+proof = "results/summary.json"
+headline = "No quantum model was significantly better than the best classical one on any dataset. On breast cancer data the best quantum model scored {gap} accuracy points lower, behind in {losses} of {seeds} seeds."
+headline_figure = "gap"
+
+[projects.inputs]
+difference = "results/summary.json#/main/breast_cancer_4/best_quantum_minus_best_classical/mean"
+losses = "results/summary.json#/main/breast_cancer_4/best_quantum_minus_best_classical/losses"
+seeds = "results/summary.json#/main/breast_cancer_4/best_quantum_minus_best_classical/n"
+
+[[projects.figures]]
+name = "gap"
+expression = "-difference * 100"
+decimals = 1
+expected = 0.7
+unit = "accuracy points behind"
+
+[[projects.figures]]
+name = "losses"
+expression = "losses"
+decimals = 0
+expected = 9
+unit = "seeds"
+
+[[projects.figures]]
+name = "seeds"
+expression = "seeds"
+decimals = 0
+expected = 10
+unit = "seeds"
+
+
+[[projects]]
+slug = "sim-tools-mcp"
+title = "Simulation tools over MCP"
+repo = "sim-tools-mcp"
+commit = "d44abeaffe45cad051eb650c963e2b004512a0e8"
+proof = "results/safety.json"
+headline = "Of {must_not_answer} tool calls that the cooling surrogate must not answer, it answered {silent_answers}; they went to the solver or were refused."
+headline_figure = "silent_answers"
+
+[projects.inputs]
+battery_calls = "results/safety.json#/battery/calls"
+fuzz_refuse = "results/safety.json#/fuzz/expected/refuse"
+fuzz_solver = "results/safety.json#/fuzz/expected/solver"
+battery_silent = "results/safety.json#/battery/silent_surrogate_answers"
+fuzz_silent = "results/safety.json#/fuzz/silent_surrogate_answers"
+
+[[projects.figures]]
+name = "silent_answers"
+expression = "battery_silent + fuzz_silent"
+decimals = 0
+expected = 0
+unit = "calls answered by the surrogate"
+
+[[projects.figures]]
+name = "must_not_answer"
+expression = "battery_calls + fuzz_refuse + fuzz_solver"
+decimals = 0
+expected = 694
+unit = "calls"
