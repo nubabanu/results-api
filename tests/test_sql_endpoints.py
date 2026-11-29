@@ -112,7 +112,9 @@ def test_power_on_the_whole_set_is_the_published_result(client: TestClient) -> N
 
 
 def test_power_of_a_200_question_sample(client: TestClient) -> None:
-    result = PowerResult.model_validate(client.get(POWER, params={"n": 200, "seed": 42}).json())
+    body = client.get(POWER, params={"n": 200, "seed": 42}).json()
+    assert body["sampling"] == "without_replacement"
+    result = PowerResult.model_validate(body)
     assert (result.sample.lost, result.sample.gained) == (10, 6)
     assert not result.sample.detects_loss
     assert round(result.detection_probability, 3) == 0.246

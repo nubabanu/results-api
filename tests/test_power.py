@@ -1,6 +1,7 @@
 import json
 import os
 import random
+from math import comb
 from pathlib import Path
 
 import pytest
@@ -56,6 +57,27 @@ def test_exact_probability_agrees_with_simulation(changes: tuple[Change, ...]) -
         hits += power.detects_loss(drawn.lost, drawn.gained)
     standard_error = (0.25 / draws) ** 0.5
     assert abs(hits / draws - power.detection_probability(population, 200)) < 4 * standard_error
+
+
+def test_with_replacement_the_same_rule_gives_the_published_27_percent(changes: tuple[Change, ...]) -> None:
+    # The dataset card and the article draw 20,000 runs of 200 questions with replacement and find the
+    # loss in 27.0 % of them.
+    # Summing the multinomial probability of every split exactly gives the same number; without
+    # replacement no question can come twice, the split varies less, and fewer samples cross the line.
+    population = PairedCounts.of(changes)
+    n = 200
+    flagged = sum(
+        comb(n, lost)
+        * comb(n - lost, gained)
+        * population.lost**lost
+        * population.gained**gained
+        * population.same ** (n - lost - gained)
+        for lost in range(n + 1)
+        for gained in range(n - lost + 1)
+        if power.detects_loss(lost, gained)
+    )
+    assert round(flagged / population.total**n, 3) == 0.269
+    assert round(power.detection_probability(population, n), 3) == 0.246
 
 
 def test_sample_counts_for_the_seed_of_the_first_run(changes: tuple[Change, ...]) -> None:

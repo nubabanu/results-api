@@ -32,6 +32,8 @@ One entry per real choice: what I chose, why, and what I rejected.
 
 **Exact probability instead of simulation.** The chance that `n` random questions detect the loss is a sum over every possible (lost, gained) split, weighted by the multivariate hypergeometric probability. With 59 lost and 26 gained questions that is at most 60 x 27 terms for any `n`, so the answer is exact and the time is bounded. A test checks it against 4,000 simulated draws. Rejected: Monte Carlo, which is noisy and whose cost grows with the number of draws.
 
+**Without replacement, and the response says so.** The question here is how likely a random subset of the 1,034 questions, such as my first run's 200, was to show the loss; that is drawing without replacement, and it keeps the sum bounded at 60 x 27 terms. The dataset card asks how often a new run of `n` questions would show it and draws with replacement; that gives 27 % at `n = 200` against 0.246 here, and a test computes both from the same data. Rejected: switching to with replacement, whose exact sum has about n^2 / 2 terms and takes five seconds at `n = 400` on my laptop.
+
 **Bounds: `1 <= n <= 1034`, `0 <= seed < 2^32`.** `n` cannot exceed the questions that exist; any 32-bit seed reaches every sample that matters, and longer ones add only digits. Results are cached per `n` (at most 1,034 entries).
 
 **The benchmark's own sampling rule.** `random.Random(seed).sample(range(1034), n)` is what sql-under-compression used, so `n=200&seed=42` gives the questions of its first run. Rejected: a new rule, which would make the endpoint's samples incomparable with the real runs.

@@ -57,7 +57,8 @@ def detection_probability(population: PairedCounts, n: int) -> float:
 
     Adds up the multivariate hypergeometric probability of every (lost, gained) split
     that the test flags. The loop has at most (lost + 1) x (gained + 1) steps for any
-    n, which bounds the work per request.
+    n, which bounds the work per request. Drawing with replacement, as the bootstrap on
+    the dataset card does, allows any split up to n and gives a slightly different number.
     """
     flagged = 0
     for lost in range(min(population.lost, n) + 1):

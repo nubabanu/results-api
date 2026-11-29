@@ -111,8 +111,13 @@ class PowerResult(Frozen):
     seed: int
     alpha: float
     sample: SampleResult = Field(description="The one sample this seed draws.")
+    sampling: Literal["without_replacement"] = Field(
+        "without_replacement",
+        description="n different questions of the 1,034. The dataset card's bootstrap draws with "
+        "replacement, which gives 0.269 at n = 200 (27 % of its 20,000 runs) instead of 0.246.",
+    )
     detection_probability: float = Field(
-        description="Exact chance that a random sample of n questions detects the loss."
+        description="Exact chance that n questions, drawn without replacement, detect the loss."
     )
 
 

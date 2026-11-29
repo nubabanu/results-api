@@ -31,7 +31,7 @@ The reasons behind each choice are in [DECISIONS.md](DECISIONS.md).
 | `GET /v1/projects` | Headline, number, unit and proof URL of each project, with every figure's inputs: file, JSON pointer, raw value, file SHA-256 and a link to the file at the pinned commit. |
 | `GET /v1/sql-under-compression/summary` | Correct answers per precision, lost and gained questions against f16, and the exact sign test p-value. |
 | `GET /v1/sql-under-compression/questions` | Answers one by one, paginated. `precision` (`f16`, `q8_0`, `q5_k_m`, `q4_k_m`), `outcome` (`correct`, `wrong`, `lost`, `gained`; the last two compare with f16), `limit` (1 to 100, default 20), `cursor` (the `next_cursor` of the previous page). |
-| `GET /v1/sql-under-compression/power` | For `n` questions (1 to 1034) drawn with `seed` (default 42): the lost/gained split of that one sample, its sign test, and the exact probability that a random sample of that size detects the 4-bit loss. |
+| `GET /v1/sql-under-compression/power` | For `n` questions (1 to 1034) drawn with `seed` (default 42): the lost/gained split of that one sample, its sign test, and the exact probability that `n` questions drawn without replacement detect the 4-bit loss. |
 | `GET /healthz` | `{"status": "ok"}` for probes. Not rate limited. |
 | `GET /metrics` | Prometheus metrics. |
 | `GET /docs`, `GET /openapi.json` | Swagger UI and the OpenAPI 3.1 document. |
@@ -48,7 +48,9 @@ Unknown query parameters are errors too, so a misspelt `precison=f16` is not sil
 
 ### The power endpoint
 
-On all 1,034 questions, q4_k_m lost 59 questions that f16 answered correctly and gained 26 (sign test p = 0.00045). My first run used 200 questions and did not see the loss. `/power` answers how likely that was: it adds up the exact multivariate hypergeometric probability of every lost/gained split that a sample of `n` questions can show and that the sign test flags at alpha = 0.05 with more lost than gained. For `n = 200` the answer is 0.246, so a 200-question run had about one chance in four to see the loss.
+On all 1,034 questions, q4_k_m lost 59 questions that f16 answered correctly and gained 26 (sign test p = 0.00045). My first run used 200 questions and did not see the loss. `/power` answers how likely that was: it adds up the exact multivariate hypergeometric probability of every lost/gained split that `n` different questions of the 1,034 can show and that the sign test flags at alpha = 0.05 with more lost than gained. For `n = 200` the answer is 0.246, so a 200-question run had about one chance in four to see the loss.
+
+The [dataset card](https://huggingface.co/datasets/ZuhalSicim/sql-under-compression) and my article say 27 % for 200 questions. Same data, same test, one difference: they draw with replacement (a bootstrap of 20,000 runs), which models a new 200-question benchmark whose questions behave like the measured ones. Summed exactly, with replacement gives 0.269, and a test checks that. Without replacement no question can come twice, so the split varies less; at 200 questions the expected split (11.4 lost, 5.0 gained) is below what the test flags, so less variation means fewer samples cross the line. At `n = 1034` the two differ most: without replacement the sample is the whole set, so 1.0, while the bootstrap's 94 % is the chance for a fresh 1,034-question run. The response says which one it computes: `"sampling": "without_replacement"`.
 
 It draws its one sample with the same rule as the benchmark, `random.Random(seed).sample(range(1034), n)`, so `n=200&seed=42` picks the same 200 questions as that first run (CI checks this against the run's result file). It scores them with the answers of the full run, whose q4_k_m answers differ slightly from the first run's because they depended on question order, as the benchmark README explains.
 
