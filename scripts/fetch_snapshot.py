@@ -17,7 +17,7 @@ FILES = ("data/paired.csv", "data/per_question.csv", "data/summary.csv")
 LICENSE = "CC-BY-SA-4.0"  # inherited from Spider, see the dataset card
 # The three files are about 640 kB together; a much larger answer is not this dataset.
 MAX_FILE_BYTES = 5_000_000
-TIMEOUT_SECONDS = 30
+TIMEOUT_SECONDS = 30  # the download takes about a second; this only ends a hung connection
 TARGET = Path(__file__).resolve().parents[1] / "src" / "results_api" / "data" / "sql-under-compression"
 
 

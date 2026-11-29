@@ -19,7 +19,7 @@ from results_api.models import (
 from results_api.problems import RESPONSES, VALIDATION_RESPONSES
 from results_api.snapshot import BASELINE, CANDIDATE, SPIDER_DEV_QUESTIONS, InvalidCursorError, SqlResults
 
-DEFAULT_PAGE_SIZE = 20  # one screen of the site's table
+DEFAULT_PAGE_SIZE = 20  # about one screen of a table
 MAX_PAGE_SIZE = 100  # the largest such page is 38 kB of JSON
 CURSOR_PATTERN = r"^[A-Za-z0-9_-]{1,32}$"  # base64url, the alphabet encode_cursor writes
 DEFAULT_SEED = 42  # the seed sql-under-compression used to choose its first 200 questions

@@ -56,7 +56,7 @@ One entry per real choice: what I chose, why, and what I rejected.
 
 **CORS allowlist.** Only my site may read responses in a browser; localhost only when an environment variable says so, for development. GET only, no credentials. `Retry-After` is exposed so the site can tell a reader when to retry. CORS sits outside the rate limiter so a 429 still carries CORS headers. Rejected: `*`, which would let any page spend my rate budget from its readers' browsers.
 
-**Security headers.** `nosniff` stops browsers from guessing a script out of JSON. `no-referrer` because nothing here needs to know where a request came from. The CSP for JSON is `default-src 'none'`, since nothing in a JSON response may load anything. `Permissions-Policy` denies camera, microphone and geolocation. HSTS for two years, the value the preload list asks for. The `Server` header is off.
+**Security headers.** `nosniff` stops browsers from guessing a script out of JSON. `no-referrer` because nothing here needs to know where a request came from. The CSP for JSON is `default-src 'none'`, since nothing in a JSON response may load anything. `Permissions-Policy` denies camera, microphone and geolocation. HSTS for two years, the value hstspreload.org recommends. The `Server` header is off.
 
 **An own Swagger UI page.** FastAPI's page runs an inline script and loads the CDN without integrity checks, so its CSP would need `'unsafe-inline'`. My page loads Swagger UI 5.36.0 pinned with SHA-256 subresource integrity and keeps its one line of script in a same-origin file. ReDoc is off; one docs page is enough.
 

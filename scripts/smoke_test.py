@@ -14,9 +14,9 @@ from http import HTTPStatus
 from typing import Any
 
 STARTUP_SECONDS = 60  # a cold container on a shared CI runner needs a few seconds
-TIMEOUT_SECONDS = 5
+TIMEOUT_SECONDS = 5  # every endpoint answers in milliseconds
 QUESTIONS = 1034  # the Spider development set
-PAGE_SIZE = 5
+PAGE_SIZE = 5  # small enough that the 79 lost answers fill more than one page
 GITHUB = "https://github.com/"
 
 

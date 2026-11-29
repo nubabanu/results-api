@@ -14,7 +14,7 @@ HEADERS = {
     "x-content-type-options": "nosniff",
     "referrer-policy": "no-referrer",
     "permissions-policy": "camera=(), microphone=(), geolocation=()",
-    # Two years, the minimum hstspreload.org accepts. Browsers ignore it on plain HTTP.
+    # Two years, the value hstspreload.org recommends. Browsers ignore it on plain HTTP.
     "strict-transport-security": "max-age=63072000; includeSubDomains",
 }
 # The data only changes with a new deploy; five minutes keeps a redeploy visible soon.
