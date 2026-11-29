@@ -1,0 +1,115 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.10"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check
+      - name: Format
+        run: uv run ruff format --check
+      - name: Types
+        run: uv run mypy
+      - name: Dead code
+        run: uv run vulture
+      - name: Tests with coverage
+        run: uv run pytest
+      - name: Known vulnerabilities in the locked dependencies
+        run: |
+          uv export --frozen --format requirements-txt --no-emit-project --quiet -o "$RUNNER_TEMP/requirements.txt"
+          uv run pip-audit --strict --disable-pip --require-hashes -r "$RUNNER_TEMP/requirements.txt"
+
+  trace:
+    # Rebuilds every number on /v1/projects from her public repositories at the pinned
+    # commits and fails if anything differs from the committed projects.json.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Rebuild projects.json from the source repositories
+        run: uv run python scripts/build_data.py --repos-dir "$RUNNER_TEMP/sources" --fetch --check
+      - name: Tests that need the source repositories
+        env:
+          RESULTS_API_SOURCES: ${{ runner.temp }}/sources
+        run: uv run pytest --no-cov -k "source_file or first_run" -rs
+
+  image:
+    needs: checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: docker build --tag results-api:ci .
+      - name: Image size
+        run: |
+          docker image inspect results-api:ci --format '{{.Size}}' \
+            | awk '{printf "Image size: %.1f MB\n", $1 / 1e6}' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run hardened, read-only
+        run: >
+          docker run --detach --name api --publish 7860:7860
+          --read-only --cap-drop ALL --security-opt no-new-privileges
+          results-api:ci
+      - name: Smoke test against the container
+        run: python3 scripts/smoke_test.py http://127.0.0.1:7860
+      - name: Container logs
+        if: always()
+        run: docker logs api
+
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e  # v5.1.0
+        with:
+          version: v4.3.2
+      - name: Lint the chart
+        run: helm lint deploy/helm/results-api --strict
+      - name: Validate the rendered manifests against the Kubernetes schemas
+        run: |
+          helm template results-api deploy/helm/results-api --set autoscaling.enabled=true \
+            | docker run --rm -i ghcr.io/yannh/kubeconform:v0.8.0@sha256:faffaf43f95aa6425306e1ab8d6fcad72acb9049158f38e574c085ea1ec0f64e \
+              -strict -summary -
+      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376  # v1.15.2
+        with:
+          version: v0.33.0
+          node_image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+          cluster_name: ci
+      - name: Install the chart in kind
+        run: |
+          kind load docker-image results-api:ci --name ci
+          helm install results-api deploy/helm/results-api --set image.tag=ci --wait --timeout 120s
+      - name: Smoke test against the release
+        run: |
+          kubectl port-forward service/results-api 8080:80 >/dev/null 2>&1 &
+          python3 scripts/smoke_test.py http://127.0.0.1:8080
+      - name: Release state
+        if: always()
+        run: kubectl get pods,services,networkpolicies -o wide && kubectl logs deployment/results-api --tail 50
