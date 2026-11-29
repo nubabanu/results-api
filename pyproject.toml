@@ -1,0 +1,76 @@
+[project]
+name = "results-api"
+version = "1.0.0"
+description = "Read-only API over Zuhal Karadavut's published results, each number traced to a committed result file."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Zuhal Karadavut" }]
+dependencies = [
+    "fastapi>=0.165.0",
+    "opentelemetry-instrumentation-fastapi>=0.66b2",
+    "opentelemetry-sdk>=1.45.2",
+    "prometheus-client>=0.26.0",
+    "uvicorn>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.16.2",
+    "mypy>=2.4.1",
+    "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "vulture>=2.16",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "F", "E", "W", "I", "UP", "B", "SIM", "C4", "RET", "ARG", "ERA", "T20", "PL", "RUF", "C90", "PTH", "DTZ",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["T201"]  # command-line scripts report with print
+"tests/*" = ["PLR2004"]  # expected values in assertions are the point of a test
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "scripts", "tests"]
+mypy_path = ["src", "scripts", "tests"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = [
+    "--strict-markers",
+    "--cov=results_api",
+    "--cov=build_data",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-fail-under=90",
+]
+filterwarnings = ["error"]
+
+
+[tool.vulture]
+paths = ["src", "scripts", "tests"]
+min_confidence = 80
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
