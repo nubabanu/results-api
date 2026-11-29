@@ -1,0 +1,99 @@
+"""Per-client token bucket, kept in memory.
+
+Each client gets a bucket of BURST tokens that refills at REFILL_PER_SECOND; a
+request takes one token or is answered 429 with Retry-After. The buckets live in
+this process only, so with several replicas each one limits on its own.
+Addresses are held only as dictionary keys and are never logged.
+"""
+
+import ipaddress
+import math
+import time
+from collections import OrderedDict
+from collections.abc import Callable
+from dataclasses import dataclass
+from http import HTTPStatus
+
+from starlette.datastructures import Headers
+from starlette.types import ASGIApp, Receive, Scope, Send
+
+from results_api.observability import Metrics
+from results_api.problems import problem_response
+
+BURST = 60  # a reader of the site needs a few requests per page; a script gets 60 at most
+REFILL_PER_SECOND = 1.0  # 60 requests a minute for as long as a client keeps going
+MAX_CLIENTS = 10_000  # about 4 MB (measured); the longest-idle client is dropped first
+IPV6_PREFIX = 64  # one IPv6 host usually owns a whole /64, so it is one client
+EXEMPT_PATHS = frozenset({"/healthz"})  # health probes must never be throttled
+
+
+@dataclass(slots=True)
+class Bucket:
+    tokens: float
+    updated: float
+
+
+class TokenBucket:
+    def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
+        self.clock = clock
+        self.buckets: OrderedDict[str, Bucket] = OrderedDict()
+
+    def take(self, client: str) -> float:
+        """Take one token; return 0 if allowed, else the seconds until a token is back."""
+        now = self.clock()
+        bucket = self.buckets.pop(client, None)
+        if bucket is None:
+            bucket = Bucket(tokens=BURST, updated=now)
+        bucket.tokens = min(BURST, bucket.tokens + (now - bucket.updated) * REFILL_PER_SECOND)
+        bucket.updated = now
+        self.buckets[client] = bucket
+        if len(self.buckets) > MAX_CLIENTS:
+            self.buckets.popitem(last=False)
+        if bucket.tokens >= 1:
+            bucket.tokens -= 1
+            return 0.0
+        return (1 - bucket.tokens) / REFILL_PER_SECOND
+
+
+def client_key(scope: Scope, trusted_proxy_hops: int) -> str:
+    """The client's address, or its /64 network for IPv6.
+
+    Behind proxies, each one appends the address it saw to X-Forwarded-For, so the
+    entry trusted_proxy_hops from the right was written by the outermost trusted proxy.
+    Entries further left come from the client and could be anything.
+    """
+    address = scope["client"][0] if scope.get("client") else ""
+    if trusted_proxy_hops:
+        header = Headers(scope=scope).get("x-forwarded-for", "")
+        forwarded = [part.strip() for part in header.split(",") if part.strip()]
+        if len(forwarded) >= trusted_proxy_hops:
+            address = forwarded[-trusted_proxy_hops]
+    try:
+        parsed = ipaddress.ip_address(address)
+    except ValueError:
+        return "unparsable"
+    if isinstance(parsed, ipaddress.IPv6Address):
+        return str(ipaddress.ip_network(f"{parsed}/{IPV6_PREFIX}", strict=False))
+    return str(parsed)
+
+
+class RateLimitMiddleware:
+    def __init__(self, app: ASGIApp, limiter: TokenBucket, metrics: Metrics, trusted_proxy_hops: int) -> None:
+        self.app = app
+        self.limiter = limiter
+        self.metrics = metrics
+        self.trusted_proxy_hops = trusted_proxy_hops
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["path"] not in EXEMPT_PATHS:
+            wait = self.limiter.take(client_key(scope, self.trusted_proxy_hops))
+            if wait:
+                self.metrics.rate_limited.inc()
+                response = problem_response(
+                    HTTPStatus.TOO_MANY_REQUESTS,
+                    f"At most {BURST} requests at once and {REFILL_PER_SECOND:g} per second after that.",
+                    {"retry-after": str(math.ceil(wait))},
+                )
+                await response(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
