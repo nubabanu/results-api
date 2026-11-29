@@ -1,0 +1,11 @@
+{
+  "dataset": "ZuhalSicim/sql-under-compression",
+  "revision": "3f4a85fa1106850802e84dfce2946a255f623fa1",
+  "source_url": "https://huggingface.co/datasets/ZuhalSicim/sql-under-compression/tree/3f4a85fa1106850802e84dfce2946a255f623fa1",
+  "license": "CC-BY-SA-4.0",
+  "sha256": {
+    "paired.csv": "c4693abb730cb23d1e65486df23785ce486abab5a4f17c2741360f3cf6c9b499",
+    "per_question.csv": "d8f49ebd317c7b59ee01c3ee47ced9eff3e36198616fb8b6a6c3f9fb3e89c8ed",
+    "summary.csv": "c917cd4e21353e6a92e43df18b45ec196a8881249c9c2046f57564758664ff3d"
+  }
+}
