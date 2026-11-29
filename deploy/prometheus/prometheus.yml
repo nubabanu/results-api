@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s  # four scrapes a minute stay far below the API's rate limit
+
+scrape_configs:
+  - job_name: results-api
+    static_configs:
+      - targets: ["api:7860"]
