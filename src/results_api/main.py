@@ -22,7 +22,7 @@ from results_api.snapshot import SqlResults
 from results_api.tracing import enable_console_tracing
 
 PROJECTS_FILE = Path(__file__).parent / "data" / "projects.json"
-SITE_ORIGIN = "https://zuhalsicim.github.io"
+SITE_ORIGIN = "https://zuhalsicimkaradavut.com"
 LOCALHOST_ORIGINS = r"http://(localhost|127\.0\.0\.1)(:\d{1,5})?"  # any port, for the site's dev server
 PREFLIGHT_CACHE_SECONDS = 600  # a browser asks again at most every ten minutes
 DESCRIPTION = (

@@ -5,7 +5,7 @@ from results_api.main import create_app
 from results_api.security import API_CSP
 from results_api.settings import Settings
 
-SITE = "https://zuhalsicim.github.io"
+SITE = "https://zuhalsicimkaradavut.com"
 
 
 def test_security_headers_on_data(client: TestClient) -> None:
@@ -65,7 +65,7 @@ def test_cors_allows_the_site(client: TestClient) -> None:
 
 
 def test_cors_ignores_other_sites(client: TestClient) -> None:
-    for origin in ["https://example.com", "http://localhost:5173", "https://zuhalsicim.github.io.evil.test"]:
+    for origin in ["https://example.com", "http://localhost:5173", "https://zuhalsicimkaradavut.com.evil.test", "https://zuhalsicim.github.io"]:
         response = client.get("/v1/projects", headers={"origin": origin})
         assert "access-control-allow-origin" not in response.headers
 
