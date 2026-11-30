@@ -65,7 +65,12 @@ def test_cors_allows_the_site(client: TestClient) -> None:
 
 
 def test_cors_ignores_other_sites(client: TestClient) -> None:
-    for origin in ["https://example.com", "http://localhost:5173", "https://zuhalsicimkaradavut.com.evil.test", "https://zuhalsicim.github.io"]:
+    for origin in [
+        "https://example.com",
+        "http://localhost:5173",
+        "https://zuhalsicimkaradavut.com.evil.test",
+        "https://zuhalsicim.github.io",
+    ]:
         response = client.get("/v1/projects", headers={"origin": origin})
         assert "access-control-allow-origin" not in response.headers
 
