@@ -11,6 +11,8 @@ short_description: Read-only API over my results, every number traced
 
 # results-api
 
+[![ci](https://github.com/zuhalsicim/results-api/actions/workflows/ci.yml/badge.svg)](https://github.com/zuhalsicim/results-api/actions/workflows/ci.yml)
+
 A small read-only API over the results of my public projects. My site reads its numbers from here, and every number can be followed back to the file it came from.
 
 - `/v1/projects` gives one headline result per project. Each number is computed from a committed result file at a pinned commit, and the build fails if it cannot be traced.
