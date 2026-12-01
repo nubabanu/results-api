@@ -20,7 +20,9 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "deptry>=0.23.0",
     "httpx2>=2.16.2",
+    "import-linter>=2.3",
     "mypy>=2.4.1",
     "pip-audit>=2.10.1",
     "pytest>=9.2.0",
@@ -74,3 +76,23 @@ min_confidence = 80
 
 [tool.coverage.report]
 exclude_also = ['if __name__ == "__main__":']
+
+[tool.importlinter]
+root_package = "results_api"
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture inside results_api"
+type = "layers"
+layers = [
+    "results_api.__main__ | results_api.main",
+    "results_api.api | results_api.ratelimit | results_api.security",
+    "results_api.observability | results_api.docs | results_api.tracing",
+    "results_api.snapshot | results_api.problems",
+    "results_api.models | results_api.power | results_api.settings",
+]
+
+[tool.deptry]
+extend_exclude = ["scripts", "tests"]
+# opentelemetry-instrumentation-fastapi also pulls starlette/pydantic transitively via fastapi.
+ignore = ["DEP002", "DEP003"]
+per_rule_ignores = { DEP002 = ["uvicorn"] }

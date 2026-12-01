@@ -56,11 +56,11 @@ def create_app(settings: Settings | None = None, clock: Callable[[], float] = ti
     app.include_router(docs.router)
 
     @app.get("/healthz", tags=["operations"])
-    def healthz() -> Health:
+    async def healthz() -> Health:
         return Health(status="ok")
 
     @app.get("/metrics", include_in_schema=False)
-    def prometheus_metrics() -> Response:
+    async def prometheus_metrics() -> Response:
         return Response(generate_latest(metrics.registry), media_type=CONTENT_TYPE_LATEST)
 
     # Starlette runs the middleware added last first: read this list from the bottom up.

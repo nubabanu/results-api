@@ -55,6 +55,20 @@ class TokenBucket:
         return (1 - bucket.tokens) / REFILL_PER_SECOND
 
 
+def _strip_port(raw: str) -> str:
+    """Strip an optional :port from IPv4 ('1.2.3.4:8080') or bracketed IPv6 ('[::1]:8080')."""
+    if raw.startswith("["):
+        end = raw.find("]")
+        if end != -1 and (end + 1 == len(raw) or raw[end + 1 :].startswith(":")):
+            return raw[1:end]
+        return raw
+    if raw.count(":") == 1:
+        host, port = raw.rsplit(":", 1)
+        if port.isdigit():
+            return host
+    return raw
+
+
 def client_key(scope: Scope, trusted_proxy_hops: int) -> str:
     """The client's address, or its /64 network for IPv6.
 
@@ -70,7 +84,7 @@ def client_key(scope: Scope, trusted_proxy_hops: int) -> str:
         if len(forwarded) >= trusted_proxy_hops:
             address = forwarded[-trusted_proxy_hops]
     try:
-        parsed = ipaddress.ip_address(address)
+        parsed = ipaddress.ip_address(_strip_port(address))
     except ValueError:
         return "unparsable"
     if isinstance(parsed, ipaddress.IPv6Address):

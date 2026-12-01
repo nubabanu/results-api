@@ -1,4 +1,4 @@
-"""Build src/results_api/data/projects.json from the result files in her repositories.
+"""Build src/results_api/data/projects.json from committed result files in the source repositories.
 
 Every number the API serves about a project is computed here from values in a
 committed result file, read with `git show <commit>:<path>` so that uncommitted
@@ -6,7 +6,7 @@ edits never count. The build stops at the first number it cannot trace: a missin
 file or key, a value that is not a number, a figure that does not round to the
 value published for it, or a digit typed into a headline instead of a placeholder.
 
-Locally:  python scripts/build_data.py --repos-dir C:/Users/nuba/repos
+Locally:  python scripts/build_data.py --repos-dir ..
 In CI:    python scripts/build_data.py --repos-dir "$RUNNER_TEMP/sources" --fetch --check
 """
 

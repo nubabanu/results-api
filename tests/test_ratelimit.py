@@ -65,6 +65,15 @@ def test_ipv6_clients_are_grouped_by_their_64_network() -> None:
     assert first == second == "2001:db8:1:2::/64"
 
 
+def test_client_key_strips_optional_proxy_ports() -> None:
+    v4 = scope("10.0.0.2", "198.51.100.7:54321")
+    v6 = scope("10.0.0.2", "[2001:db8:1:2::9]:443")
+    malformed = scope("10.0.0.2", "[2001:db8::1]junk")
+    assert client_key(v4, trusted_proxy_hops=1) == "198.51.100.7"
+    assert client_key(v6, trusted_proxy_hops=1) == "2001:db8:1:2::/64"
+    assert client_key(malformed, trusted_proxy_hops=1) == "unparsable"
+
+
 def test_unparsable_addresses_share_one_bucket() -> None:
     assert client_key(scope(None), trusted_proxy_hops=0) == "unparsable"
     assert client_key(scope("10.0.0.2", "not-an-ip"), trusted_proxy_hops=1) == "unparsable"

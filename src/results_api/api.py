@@ -48,11 +48,11 @@ def create_router(catalog: ProjectList, results: SqlResults) -> APIRouter:
     population = power.PairedCounts.of(results.candidate_changes)
 
     @router.get("/projects", tags=["projects"], summary="Headline result of each project, with its sources")
-    def projects() -> ProjectList:
+    async def projects() -> ProjectList:
         return catalog
 
     @router.get("/sql-under-compression/summary", tags=["sql-under-compression"])
-    def summary() -> Summary:
+    async def summary() -> Summary:
         return results.summary
 
     @router.get(
@@ -61,7 +61,7 @@ def create_router(catalog: ProjectList, results: SqlResults) -> APIRouter:
         summary="Answers, paginated",
         responses=VALIDATION_RESPONSES,
     )
-    def questions(query: Annotated[QuestionQuery, Query()]) -> AnswerPage:
+    async def questions(query: Annotated[QuestionQuery, Query()]) -> AnswerPage:
         try:
             return results.page(query.precision, query.outcome, query.limit, query.cursor)
         except InvalidCursorError as error:
@@ -82,7 +82,7 @@ def create_router(catalog: ProjectList, results: SqlResults) -> APIRouter:
         summary="Would an n-question sample detect the 4-bit loss?",
         responses=VALIDATION_RESPONSES,
     )
-    def sample_power(query: Annotated[PowerQuery, Query()]) -> PowerResult:
+    async def sample_power(query: Annotated[PowerQuery, Query()]) -> PowerResult:
         drawn = power.sample(results.candidate_changes, query.n, query.seed)
         return PowerResult(
             precision=CANDIDATE,
