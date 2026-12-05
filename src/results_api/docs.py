@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Swagger UI at /docs under a strict Content Security Policy.
 
 FastAPI's built-in page runs an inline script and loads Swagger UI from a CDN

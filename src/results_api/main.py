@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Application factory, used as `uvicorn --factory results_api.main:create_app`."""
 
 import time

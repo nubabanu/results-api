@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Settings read once from RESULTS_API_* environment variables. None of them is a secret."""
 
 import os

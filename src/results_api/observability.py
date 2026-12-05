@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """JSON logs, Prometheus metrics and the last-resort error handler.
 
 Log lines carry the method, the route template, the status and the duration. They

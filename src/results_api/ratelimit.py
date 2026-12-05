@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Per-client token bucket, kept in memory.
 
 Each client gets a bucket of BURST tokens that refills at REFILL_PER_SECOND; a

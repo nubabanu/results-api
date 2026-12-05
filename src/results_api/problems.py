@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Errors as RFC 9457 problem details (application/problem+json)."""
 
 from collections.abc import Mapping

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Exact paired sign test, and the chance that a random sample of questions shows a loss."""
 
 import random

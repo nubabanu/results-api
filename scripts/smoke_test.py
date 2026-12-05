@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Check a running instance from the outside: python scripts/smoke_test.py http://127.0.0.1:7860
 
 CI runs this against the Docker container and against the Helm release in kind.

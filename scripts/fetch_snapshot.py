@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Download the per-question results of sql-under-compression from Hugging Face.
 
 The files are fetched at a fixed dataset revision, so a second run gives the same

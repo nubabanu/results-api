@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Build src/results_api/data/projects.json from committed result files in the source repositories.
 
 Every number the API serves about a project is computed here from values in a

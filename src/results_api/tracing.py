@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """OpenTelemetry tracing, switched on with RESULTS_API_TRACING=console.
 
 Spans go to stdout. That is enough to see where a request spends its time during

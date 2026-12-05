@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Serve the API with uvicorn: `python -m results_api`. This is what the container runs."""
 
 import uvicorn

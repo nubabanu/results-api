@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Response headers and request size limits, as plain ASGI middleware."""
 
 from http import HTTPStatus

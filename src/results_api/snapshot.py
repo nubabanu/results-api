@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """The bundled snapshot of the Hugging Face dataset ZuhalSicim/sql-under-compression.
 
 Loading fails closed: a file whose SHA-256 differs from snapshot.json, a missing

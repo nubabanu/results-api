@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 from fastapi.testclient import TestClient
 
 from conftest import FakeClock

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Response bodies. Every endpoint returns one of these, so the OpenAPI schema is exact."""
 
 from enum import StrEnum
