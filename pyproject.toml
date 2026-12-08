@@ -38,7 +38,7 @@ src = ["src", "scripts", "tests"]
 
 [tool.ruff.lint]
 select = [
-    "F", "E", "W", "I", "UP", "B", "SIM", "C4", "RET", "ARG", "ERA", "T20", "PL", "RUF", "C90", "PTH", "DTZ",
+    "F", "E", "W", "I", "UP", "B", "SIM", "C4", "RET", "ARG", "BLE", "ERA", "T20", "PL", "RUF", "C90", "PTH", "DTZ",
 ]
 
 [tool.ruff.lint.mccabe]
@@ -72,7 +72,31 @@ filterwarnings = ["error"]
 
 [tool.vulture]
 paths = ["src", "scripts", "tests"]
-min_confidence = 80
+min_confidence = 60
+ignore_names = [
+    "model_config",  # Pydantic reads this to configure the model
+    "sample_power",  # FastAPI route
+    "init_script",  # FastAPI route serving the docs script
+    "healthz",  # FastAPI route
+    "prometheus_metrics",  # FastAPI route
+    "http_error",  # FastAPI exception handler
+    "validation_error",  # FastAPI exception handler
+    "boom",  # FastAPI route the unexpected-error test registers
+    "stream",  # FastAPI route the mid-response error test registers
+    "file_sha256",  # figure input the build-data test checks
+    "unit",  # figure unit the README and build-data test name
+    "title",  # project title and problem-detail title the tests assert
+    "Q8_0",  # precision the README and power test name as q8_0
+    "Q5_K_M",  # precision the README and power test name as q5_k_m
+    "dataset",  # summary field test_summary_contract validates
+    "source_url",  # summary field test_summary_contract validates
+    "license",  # summary field test_summary_contract validates
+    "db_id",  # answer field the questions test lists
+    "predicted_sql",  # answer field the questions test lists
+    "generated_tokens",  # answer field the questions test lists
+    "finish_reason",  # answer field the questions test lists
+    "sampling",  # power field the README and power test assert
+]
 
 [tool.coverage.report]
 exclude_also = ['if __name__ == "__main__":']
